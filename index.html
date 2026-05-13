@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Super Mama 👑</title>
+<title>SUPER MAMA 👑</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
 
@@ -24,14 +24,15 @@
 
 body{
     overflow:hidden;
-    background:radial-gradient(circle at top,#1b0c11,#070304 60%);
+    background:
+    radial-gradient(circle at top,#1a0c11,#070304 60%);
     font-family:'Inter',sans-serif;
     color:white;
     height:100vh;
 }
 
 /* =========================
-   PARTICLES
+CANVAS
 ========================= */
 
 canvas{
@@ -40,7 +41,7 @@ canvas{
 }
 
 /* =========================
-   GOOGLE STAGE
+SEARCH STAGE
 ========================= */
 
 #searchStage{
@@ -51,42 +52,49 @@ canvas{
     flex-direction:column;
     justify-content:center;
     align-items:center;
-    transition:1.5s ease;
+    transition:1.8s ease;
 }
 
 .googleLogo{
     font-size:5rem;
     font-family:Arial,sans-serif;
     font-weight:bold;
-    margin-bottom:35px;
+    margin-bottom:40px;
 }
 
 .searchWrap{
-    width:min(700px,90vw);
+    width:min(720px,90vw);
 }
 
 .searchBar{
     width:100%;
-    height:62px;
+    height:66px;
+
     border-radius:50px;
-    border:1px solid rgba(255,255,255,0.1);
-    background:rgba(255,255,255,0.04);
+
+    background:rgba(255,255,255,0.05);
+
+    border:1px solid rgba(255,255,255,0.08);
+
     backdrop-filter:blur(16px);
+
     display:flex;
     align-items:center;
-    padding:0 24px;
+
+    padding:0 25px;
+
     box-shadow:
-    0 0 40px rgba(0,0,0,0.4),
-    inset 0 1px 0 rgba(255,255,255,0.04);
+    0 0 50px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.05);
 }
 
 .searchIcon{
     width:18px;
     height:18px;
-    border:2px solid rgba(255,255,255,0.4);
+    border:2px solid rgba(255,255,255,0.5);
     border-radius:50%;
     position:relative;
-    margin-right:15px;
+    margin-right:16px;
 }
 
 .searchIcon::after{
@@ -94,20 +102,19 @@ canvas{
     position:absolute;
     width:8px;
     height:2px;
-    background:rgba(255,255,255,0.4);
+    background:rgba(255,255,255,0.5);
     right:-6px;
     bottom:-4px;
     transform:rotate(45deg);
 }
 
 #typing{
-    color:white;
     font-size:1rem;
     border-right:2px solid white;
-    padding-right:4px;
-    animation:blink .8s infinite;
+    padding-right:5px;
     white-space:nowrap;
     overflow:hidden;
+    animation:blink .8s infinite;
 }
 
 @keyframes blink{
@@ -117,34 +124,81 @@ canvas{
 }
 
 /* =========================
-   RESULT
+RESULT CARD
 ========================= */
 
 #resultCard{
-    width:min(700px,90vw);
+    width:min(720px,90vw);
+
     margin-top:35px;
-    padding:28px;
+
+    padding:30px;
+
     border-radius:30px;
+
     background:rgba(255,255,255,0.05);
-    backdrop-filter:blur(24px);
+
     border:1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(25px);
+
     opacity:0;
-    transform:translateY(30px);
-    transition:1.2s ease;
+
+    transform:
+    translateY(30px)
+    scale(.96);
+
+    transition:1.4s ease;
+
     cursor:pointer;
+
+    overflow:hidden;
+
+    position:relative;
 }
 
 #resultCard.show{
     opacity:1;
-    transform:translateY(0);
+    transform:
+    translateY(0)
+    scale(1);
+}
+
+#resultCard:hover{
+    transform:
+    translateY(-4px)
+    scale(1.01);
+}
+
+#resultCard::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+
+    background:
+    linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.08),
+    transparent);
+
+    transition:1s;
+}
+
+#resultCard:hover::before{
+    left:100%;
 }
 
 .resultTitle{
-    font-size:2.8rem;
+    font-size:3rem;
     font-family:'Cormorant Garamond',serif;
     font-weight:700;
 
-    background:linear-gradient(
+    background:
+    linear-gradient(
     135deg,
     #bf953f,
     #fcf6ba,
@@ -157,30 +211,32 @@ canvas{
 }
 
 .resultLink{
+    margin-top:8px;
     color:#8ab4f8;
-    margin-top:6px;
-    font-size:.9rem;
 }
 
 .resultDesc{
-    margin-top:15px;
-    color:rgba(255,255,255,0.7);
-    line-height:1.8;
+    margin-top:18px;
+    color:rgba(255,255,255,0.72);
+    line-height:1.9;
 }
 
 /* =========================
-   MAIN STAGE
+MAIN STAGE
 ========================= */
 
 #mainStage{
     position:fixed;
     inset:0;
-    opacity:0;
-    pointer-events:none;
-    transition:2s ease;
+
     display:flex;
     justify-content:center;
     align-items:center;
+
+    opacity:0;
+    pointer-events:none;
+
+    transition:2s ease;
 }
 
 #mainStage.active{
@@ -208,30 +264,22 @@ canvas{
     overflow:hidden;
 
     box-shadow:
-    0 20px 80px rgba(0,0,0,0.6),
-    0 0 80px rgba(212,175,55,0.07);
+    0 20px 80px rgba(0,0,0,0.65),
+    0 0 80px rgba(212,175,55,0.08);
 
-    transform-style:preserve-3d;
-
-    animation:float 7s ease-in-out infinite;
+    transition:
+    transform .15s linear;
 }
 
-@keyframes float{
-    0%,100%{
-        transform:translateY(0px);
-    }
-    50%{
-        transform:translateY(-10px);
-    }
-}
-
-/* reflection */
+/* glass reflection */
 
 .reflection{
     position:absolute;
     width:60%;
     height:300%;
-    background:linear-gradient(
+
+    background:
+    linear-gradient(
     90deg,
     transparent,
     rgba(255,255,255,0.08),
@@ -247,17 +295,22 @@ canvas{
 
 @keyframes reflect{
     from{
-        transform:translateX(-250%) rotate(25deg);
+        transform:
+        translateX(-250%)
+        rotate(25deg);
     }
+
     to{
-        transform:translateX(450%) rotate(25deg);
+        transform:
+        translateX(450%)
+        rotate(25deg);
     }
 }
 
 /* crown */
 
 .crownWrap{
-    animation:rotate3D 12s linear infinite;
+    animation:rotate3D 10s linear infinite;
     transform-style:preserve-3d;
 }
 
@@ -265,6 +318,7 @@ canvas{
     from{
         transform:rotateY(0deg);
     }
+
     to{
         transform:rotateY(360deg);
     }
@@ -272,17 +326,20 @@ canvas{
 
 .crown{
     font-size:5rem;
-    filter:drop-shadow(0 0 25px rgba(212,175,55,0.8));
+    filter:
+    drop-shadow(
+    0 0 25px rgba(212,175,55,0.8));
 }
 
 .name{
-    margin-top:15px;
+    margin-top:14px;
 
     font-size:5rem;
 
     font-family:'Cormorant Garamond',serif;
 
-    background:linear-gradient(
+    background:
+    linear-gradient(
     135deg,
     #bf953f,
     #fcf6ba,
@@ -295,21 +352,30 @@ canvas{
 }
 
 .sub{
-    letter-spacing:8px;
-    text-transform:uppercase;
-    color:rgba(212,175,55,0.7);
-    font-size:.7rem;
     margin-top:10px;
+
+    letter-spacing:8px;
+
+    font-size:.72rem;
+
+    text-transform:uppercase;
+
+    color:rgba(212,175,55,0.75);
 }
 
 .msg{
     margin-top:30px;
+
     line-height:2;
-    color:rgba(255,255,255,0.8);
+
     font-size:1rem;
+
+    color:rgba(255,255,255,0.82);
 }
 
-/* bubbles */
+/* =========================
+BUBBLES
+========================= */
 
 #bubbleLayer{
     position:fixed;
@@ -320,13 +386,16 @@ canvas{
 
 .bubble{
     position:absolute;
+
     top:-200px;
 
     max-width:220px;
 
-    background:rgba(20,10,8,0.7);
+    background:
+    rgba(20,10,8,0.72);
 
-    border:1px solid rgba(212,175,55,0.25);
+    border:
+    1px solid rgba(212,175,55,0.25);
 
     backdrop-filter:blur(18px);
 
@@ -336,14 +405,17 @@ canvas{
 
     color:#f7e7a8;
 
-    line-height:1.6;
+    line-height:1.7;
 
     animation:fall linear forwards;
 
     box-shadow:
     0 6px 30px rgba(0,0,0,0.5);
+}
 
-    overflow:visible;
+.bubble.right{
+    border-radius:
+    18px 18px 4px 18px;
 }
 
 .bubble::before{
@@ -362,16 +434,18 @@ canvas{
     right:-6px;
 
     border-right:none;
-    border-left:8px solid rgba(212,175,55,0.25);
-}
 
-.bubble.right{
-    border-radius:18px 18px 4px 18px;
+    border-left:
+    8px solid rgba(212,175,55,0.25);
 }
 
 @keyframes fall{
+
     0%{
-        transform:translateY(0) scale(.8);
+        transform:
+        translateY(0)
+        scale(.8);
+
         opacity:0;
     }
 
@@ -380,21 +454,30 @@ canvas{
     }
 
     100%{
-        transform:translateY(120vh) scale(1);
+        transform:
+        translateY(120vh)
+        scale(1);
+
         opacity:0;
     }
+
 }
 
-/* hearts */
+/* =========================
+HEARTS
+========================= */
 
 .heart{
     position:fixed;
     bottom:-50px;
     pointer-events:none;
-    animation:heartFloat linear forwards;
+
+    animation:
+    heartFloat linear forwards;
 }
 
 @keyframes heartFloat{
+
     from{
         transform:translateY(0);
         opacity:0;
@@ -408,20 +491,21 @@ canvas{
         transform:translateY(-120vh);
         opacity:0;
     }
+
 }
 
 @media(max-width:700px){
-
-    .name{
-        font-size:4rem;
-    }
 
     .googleLogo{
         font-size:4rem;
     }
 
+    .name{
+        font-size:4rem;
+    }
+
     .msg{
-        font-size:.95rem;
+        font-size:.94rem;
     }
 
 }
@@ -431,11 +515,17 @@ canvas{
 
 <body>
 
+<!-- MUSIC -->
+
+<audio id="bgMusic" loop>
+<source src="sheyda.mpeg" type="audio/mpeg">
+</audio>
+
+<!-- PARTICLES -->
+
 <canvas id="particles"></canvas>
 
-<!-- =========================
-SEARCH
-========================= -->
+<!-- SEARCH -->
 
 <div id="searchStage">
 
@@ -472,9 +562,8 @@ www.supermama.com
 
 <div class="resultDesc">
 
-The best mama in the entire universe.
-Kindest soul ever created.
-Verified by love, warmth, and infinite hugs.
+The best mama in the universe.<br>
+Verified by infinite love and warmth ✨
 
 </div>
 
@@ -484,9 +573,7 @@ Verified by love, warmth, and infinite hugs.
 
 </div>
 
-<!-- =========================
-MAIN
-========================= -->
+<!-- MAIN -->
 
 <div id="mainStage">
 
@@ -537,14 +624,17 @@ let w,h;
 let particles=[];
 
 let mouse={
-    x:null,
-    y:null
+x:null,
+y:null
 };
 
 function resize(){
 
-    w=canvas.width=window.innerWidth;
-    h=canvas.height=window.innerHeight;
+w=canvas.width=
+window.innerWidth;
+
+h=canvas.height=
+window.innerHeight;
 
 }
 
@@ -557,69 +647,69 @@ resize
 
 class Particle{
 
-    constructor(){
+constructor(){
 
-        this.x=Math.random()*w;
-        this.y=Math.random()*h;
+this.x=Math.random()*w;
+this.y=Math.random()*h;
 
-        this.r=Math.random()*2+1;
+this.r=Math.random()*2+1;
 
-        this.dx=(Math.random()-.5)*0.4;
-        this.dy=(Math.random()-.5)*0.4;
+this.dx=(Math.random()-.5)*0.4;
+this.dy=(Math.random()-.5)*0.4;
 
-    }
+}
 
-    update(){
+update(){
 
-        this.x+=this.dx;
-        this.y+=this.dy;
+this.x+=this.dx;
+this.y+=this.dy;
 
-        if(this.x<0||this.x>w)
-        this.dx*=-1;
+if(this.x<0||this.x>w)
+this.dx*=-1;
 
-        if(this.y<0||this.y>h)
-        this.dy*=-1;
+if(this.y<0||this.y>h)
+this.dy*=-1;
 
-        const dist=Math.hypot(
-        this.x-mouse.x,
-        this.y-mouse.y
-        );
+const dist=Math.hypot(
+this.x-mouse.x,
+this.y-mouse.y
+);
 
-        if(dist<120){
+if(dist<120){
 
-            this.x+=(this.x-mouse.x)/30;
-            this.y+=(this.y-mouse.y)/30;
+this.x+=(this.x-mouse.x)/30;
+this.y+=(this.y-mouse.y)/30;
 
-        }
+}
 
-    }
+}
 
-    draw(){
+draw(){
 
-        ctx.beginPath();
+ctx.beginPath();
 
-        ctx.arc(
-        this.x,
-        this.y,
-        this.r,
-        0,
-        Math.PI*2
-        );
+ctx.arc(
+this.x,
+this.y,
+this.r,
+0,
+Math.PI*2
+);
 
-        ctx.fillStyle=
-        'rgba(212,175,55,0.8)';
+ctx.fillStyle=
+'rgba(212,175,55,0.8)';
 
-        ctx.fill();
+ctx.fill();
 
-    }
+}
 
 }
 
 for(let i=0;i<120;i++){
 
-    particles.push(
-    new Particle()
-    );
+particles.push(
+new Particle()
+);
 
 }
 
@@ -627,76 +717,76 @@ window.addEventListener(
 'mousemove',
 e=>{
 
-    mouse.x=e.clientX;
-    mouse.y=e.clientY;
+mouse.x=e.clientX;
+mouse.y=e.clientY;
 
 }
 );
 
 function connect(){
 
-    for(let a=0;a<particles.length;a++){
+for(let a=0;a<particles.length;a++){
 
-        for(let b=a;b<particles.length;b++){
+for(let b=a;b<particles.length;b++){
 
-            let dx=
-            particles[a].x-
-            particles[b].x;
+let dx=
+particles[a].x-
+particles[b].x;
 
-            let dy=
-            particles[a].y-
-            particles[b].y;
+let dy=
+particles[a].y-
+particles[b].y;
 
-            let dist=
-            Math.sqrt(dx*dx+dy*dy);
+let dist=
+Math.sqrt(dx*dx+dy*dy);
 
-            if(dist<110){
+if(dist<110){
 
-                ctx.beginPath();
+ctx.beginPath();
 
-                ctx.strokeStyle=
-                'rgba(212,175,55,'+
-                (1-dist/110)*0.12+
-                ')';
+ctx.strokeStyle=
+'rgba(212,175,55,'+
+(1-dist/110)*0.12+
+')';
 
-                ctx.lineWidth=.6;
+ctx.lineWidth=.6;
 
-                ctx.moveTo(
-                particles[a].x,
-                particles[a].y
-                );
+ctx.moveTo(
+particles[a].x,
+particles[a].y
+);
 
-                ctx.lineTo(
-                particles[b].x,
-                particles[b].y
-                );
+ctx.lineTo(
+particles[b].x,
+particles[b].y
+);
 
-                ctx.stroke();
+ctx.stroke();
 
-            }
+}
 
-        }
+}
 
-    }
+}
 
 }
 
 function animate(){
 
-    ctx.clearRect(0,0,w,h);
+ctx.clearRect(0,0,w,h);
 
-    particles.forEach(p=>{
+particles.forEach(p=>{
 
-        p.update();
-        p.draw();
+p.update();
+p.draw();
 
-    });
+});
 
-    connect();
+connect();
 
-    requestAnimationFrame(
-    animate
-    );
+requestAnimationFrame(
+animate
+);
 
 }
 
@@ -716,31 +806,31 @@ document.getElementById('typing');
 
 function type(){
 
-    if(i<text.length){
+if(i<text.length){
 
-        typing.innerHTML+=text[i];
+typing.innerHTML+=text[i];
 
-        i++;
+i++;
 
-        setTimeout(
-        type,
-        70
-        );
+setTimeout(
+type,
+70
+);
 
-    }
+}
 
-    else{
+else{
 
-        setTimeout(()=>{
+setTimeout(()=>{
 
-            document
-            .getElementById('resultCard')
-            .classList
-            .add('show');
+document
+.getElementById('resultCard')
+.classList
+.add('show');
 
-        },800);
+},800);
 
-    }
+}
 
 }
 
@@ -750,26 +840,31 @@ setTimeout(type,1000);
 OPEN MAIN
 ========================= */
 
+const music =
+document.getElementById('bgMusic');
+
 document
 .getElementById('resultCard')
 .onclick=()=>{
 
-    document
-    .getElementById('searchStage')
-    .style.opacity='0';
+music.play();
 
-    setTimeout(()=>{
+document
+.getElementById('searchStage')
+.style.opacity='0';
 
-        document
-        .getElementById('searchStage')
-        .style.display='none';
+setTimeout(()=>{
 
-        document
-        .getElementById('mainStage')
-        .classList
-        .add('active');
+document
+.getElementById('searchStage')
+.style.display='none';
 
-    },1500);
+document
+.getElementById('mainStage')
+.classList
+.add('active');
+
+},1500);
 
 };
 
@@ -811,58 +906,58 @@ let last=-1;
 
 function spawnBubble(){
 
-    let index;
+let index;
 
-    do{
+do{
 
-        index=
-        Math.floor(
-        Math.random()*msgs.length
-        );
+index=
+Math.floor(
+Math.random()*msgs.length
+);
 
-    }
+}
 
-    while(index===last);
+while(index===last);
 
-    last=index;
+last=index;
 
-    const bubble=
-    document.createElement('div');
+const bubble=
+document.createElement('div');
 
-    const right=
-    Math.random()>.5;
+const right=
+Math.random()>.5;
 
-    bubble.className=
-    'bubble'+
-    (right?' right':'');
+bubble.className=
+'bubble'+
+(right?' right':'');
 
-    bubble.innerHTML=
-    msgs[index];
+bubble.innerHTML=
+msgs[index];
 
-    bubble.style.left=
-    (right?
-    55+Math.random()*20:
-    8+Math.random()*15)
-    +'vw';
+bubble.style.left=
+(right?
+55+Math.random()*20:
+8+Math.random()*15)
++'vw';
 
-    bubble.style.animationDuration=
-    (12+Math.random()*5)+'s';
+bubble.style.animationDuration=
+(12+Math.random()*5)+'s';
 
-    document
-    .getElementById('bubbleLayer')
-    .appendChild(bubble);
+document
+.getElementById('bubbleLayer')
+.appendChild(bubble);
 
-    setTimeout(()=>{
+setTimeout(()=>{
 
-        bubble.remove();
+bubble.remove();
 
-    },17000);
+},17000);
 
 }
 
 setInterval(
 spawnBubble,
-2200
+2400
 );
 
 /* =========================
@@ -871,43 +966,43 @@ HEARTS
 
 function spawnHeart(){
 
-    const heart=
-    document.createElement('div');
+const heart=
+document.createElement('div');
 
-    heart.className='heart';
+heart.className='heart';
 
-    const icons=[
-    '💖',
-    '✨',
-    '🌸',
-    '💛'
-    ];
+const icons=[
+'💖',
+'✨',
+'🌸',
+'💛'
+];
 
-    heart.innerHTML=
-    icons[
-    Math.floor(
-    Math.random()*icons.length
-    )
-    ];
+heart.innerHTML=
+icons[
+Math.floor(
+Math.random()*icons.length
+)
+];
 
-    heart.style.left=
-    Math.random()*100+'vw';
+heart.style.left=
+Math.random()*100+'vw';
 
-    heart.style.fontSize=
-    (18+Math.random()*20)+'px';
+heart.style.fontSize=
+(18+Math.random()*20)+'px';
 
-    heart.style.animationDuration=
-    (8+Math.random()*5)+'s';
+heart.style.animationDuration=
+(8+Math.random()*5)+'s';
 
-    document.body.appendChild(
-    heart
-    );
+document.body.appendChild(
+heart
+);
 
-    setTimeout(()=>{
+setTimeout(()=>{
 
-        heart.remove();
+heart.remove();
 
-    },14000);
+},14000);
 
 }
 
@@ -927,15 +1022,17 @@ window.addEventListener(
 'mousemove',
 e=>{
 
-    let x=
-    (window.innerWidth/2-e.clientX)/40;
+let x=
+(window.innerWidth/2-e.clientX)/40;
 
-    let y=
-    (window.innerHeight/2-e.clientY)/40;
+let y=
+(window.innerHeight/2-e.clientY)/40;
 
-    card.style.transform=
-    `rotateY(${x}deg)
-    rotateX(${-y}deg)`;
+card.style.transform=
+`
+rotateY(${x}deg)
+rotateX(${-y}deg)
+`;
 
 }
 );
