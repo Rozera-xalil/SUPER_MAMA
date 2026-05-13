@@ -1,512 +1,488 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-<title>SUPER MAMA 👑</title>
+<title>Super Mama 👑</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
 
 <style>
 
 :root{
-    --gold:#d4af37;
-    --goldSoft:#f7e7a8;
-    --bg:#070304;
+  --gold:#d4af37;
+  --goldSoft:#f7e7a8;
+  --bg:#070304;
 }
 
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
 body{
-    overflow:hidden;
-    background:
-    radial-gradient(circle at top,#1a0c11,#070304 60%);
-    font-family:'Inter',sans-serif;
-    color:white;
-    height:100vh;
+  overflow:hidden;
+  background:
+  radial-gradient(circle at top,#1b0c11,#070304 60%);
+  font-family:'Inter',sans-serif;
+  height:100vh;
+  color:white;
 }
 
 /* =========================
-CANVAS
+   PARTICLES
 ========================= */
 
 canvas{
-    position:fixed;
-    inset:0;
+  position:fixed;
+  inset:0;
+  z-index:0;
 }
 
 /* =========================
-SEARCH STAGE
+   GOOGLE SEARCH
 ========================= */
 
 #searchStage{
-    position:fixed;
-    inset:0;
-    z-index:100;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    transition:1.8s ease;
+  position:fixed;
+  inset:0;
+  z-index:50;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  transition:1.5s ease;
 }
 
 .googleLogo{
-    font-size:5rem;
-    font-family:Arial,sans-serif;
-    font-weight:bold;
-    margin-bottom:40px;
+  font-size:5rem;
+  font-weight:bold;
+  font-family:Arial;
+  margin-bottom:35px;
 }
 
 .searchWrap{
-    width:min(720px,90vw);
+  width:min(720px,92vw);
 }
 
 .searchBar{
-    width:100%;
-    height:66px;
+  width:100%;
+  height:64px;
 
-    border-radius:50px;
+  border-radius:50px;
 
-    background:rgba(255,255,255,0.05);
+  background:rgba(255,255,255,0.05);
 
-    border:1px solid rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.08);
 
-    backdrop-filter:blur(16px);
+  backdrop-filter:blur(18px);
 
-    display:flex;
-    align-items:center;
+  display:flex;
+  align-items:center;
 
-    padding:0 25px;
+  padding:0 24px;
 
-    box-shadow:
-    0 0 50px rgba(0,0,0,0.5),
-    inset 0 1px 0 rgba(255,255,255,0.05);
+  box-shadow:
+  0 0 40px rgba(0,0,0,.5),
+  inset 0 1px 0 rgba(255,255,255,.04);
 }
 
 .searchIcon{
-    width:18px;
-    height:18px;
-    border:2px solid rgba(255,255,255,0.5);
-    border-radius:50%;
-    position:relative;
-    margin-right:16px;
+  width:18px;
+  height:18px;
+  border:2px solid rgba(255,255,255,.5);
+  border-radius:50%;
+  position:relative;
+  margin-right:15px;
 }
 
 .searchIcon::after{
-    content:'';
-    position:absolute;
-    width:8px;
-    height:2px;
-    background:rgba(255,255,255,0.5);
-    right:-6px;
-    bottom:-4px;
-    transform:rotate(45deg);
+  content:'';
+  position:absolute;
+  width:8px;
+  height:2px;
+  background:rgba(255,255,255,.5);
+  right:-6px;
+  bottom:-4px;
+  transform:rotate(45deg);
 }
 
 #typing{
-    font-size:1rem;
-    border-right:2px solid white;
-    padding-right:5px;
-    white-space:nowrap;
-    overflow:hidden;
-    animation:blink .8s infinite;
+  font-size:1rem;
+  color:white;
+
+  border-right:2px solid white;
+
+  padding-right:4px;
+
+  white-space:nowrap;
+  overflow:hidden;
+
+  animation:blink .8s infinite;
 }
 
 @keyframes blink{
-    50%{
-        border-color:transparent;
-    }
+  50%{
+    border-color:transparent;
+  }
 }
 
 /* =========================
-RESULT CARD
+   RESULT CARD
 ========================= */
 
 #resultCard{
-    width:min(720px,90vw);
 
-    margin-top:35px;
+  width:min(720px,92vw);
 
-    padding:30px;
+  margin-top:30px;
 
-    border-radius:30px;
+  background:rgba(255,255,255,.05);
 
-    background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,.08);
 
-    border:1px solid rgba(255,255,255,0.08);
+  border-radius:30px;
 
-    backdrop-filter:blur(25px);
+  padding:30px;
 
-    opacity:0;
+  backdrop-filter:blur(25px);
 
-    transform:
-    translateY(30px)
-    scale(.96);
+  cursor:pointer;
 
-    transition:1.4s ease;
+  opacity:0;
+  transform:translateY(30px);
 
-    cursor:pointer;
+  transition:1s ease;
 
-    overflow:hidden;
+  box-shadow:
+  0 15px 60px rgba(0,0,0,.5);
 
-    position:relative;
 }
 
 #resultCard.show{
-    opacity:1;
-    transform:
-    translateY(0)
-    scale(1);
-}
-
-#resultCard:hover{
-    transform:
-    translateY(-4px)
-    scale(1.01);
-}
-
-#resultCard::before{
-    content:'';
-    position:absolute;
-    top:0;
-    left:-100%;
-    width:100%;
-    height:100%;
-
-    background:
-    linear-gradient(
-    90deg,
-    transparent,
-    rgba(255,255,255,0.08),
-    transparent);
-
-    transition:1s;
-}
-
-#resultCard:hover::before{
-    left:100%;
+  opacity:1;
+  transform:translateY(0);
 }
 
 .resultTitle{
-    font-size:3rem;
-    font-family:'Cormorant Garamond',serif;
-    font-weight:700;
 
-    background:
-    linear-gradient(
-    135deg,
-    #bf953f,
-    #fcf6ba,
-    #b38728,
-    #fbf5b7,
-    #aa771c);
+  font-size:3rem;
 
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
+  font-family:'Cormorant Garamond',serif;
+
+  font-weight:700;
+
+  background:linear-gradient(
+  135deg,
+  #bf953f,
+  #fcf6ba,
+  #b38728,
+  #fbf5b7,
+  #aa771c);
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
 }
 
 .resultLink{
-    margin-top:8px;
-    color:#8ab4f8;
+  color:#8ab4f8;
+  margin-top:5px;
+  font-size:.9rem;
 }
 
 .resultDesc{
-    margin-top:18px;
-    color:rgba(255,255,255,0.72);
-    line-height:1.9;
+  margin-top:15px;
+  line-height:1.8;
+  color:rgba(255,255,255,.72);
 }
 
 /* =========================
-MAIN STAGE
+   MAIN STAGE
 ========================= */
 
 #mainStage{
-    position:fixed;
-    inset:0;
+  position:fixed;
+  inset:0;
+  z-index:20;
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
 
-    opacity:0;
-    pointer-events:none;
+  opacity:0;
+  pointer-events:none;
 
-    transition:2s ease;
+  transition:2s ease;
 }
 
 #mainStage.active{
-    opacity:1;
-    pointer-events:auto;
+  opacity:1;
+  pointer-events:auto;
 }
 
 .centerCard{
-    width:min(560px,92vw);
 
-    background:rgba(255,255,255,0.05);
+  width:min(560px,92vw);
 
-    border:1px solid rgba(255,255,255,0.08);
+  background:rgba(255,255,255,.05);
 
-    backdrop-filter:blur(30px);
+  border:1px solid rgba(255,255,255,.08);
 
-    border-radius:35px;
+  border-radius:35px;
 
-    padding:55px 40px;
+  backdrop-filter:blur(30px);
 
-    text-align:center;
+  padding:55px 40px;
 
-    position:relative;
+  text-align:center;
 
-    overflow:hidden;
+  position:relative;
 
-    box-shadow:
-    0 20px 80px rgba(0,0,0,0.65),
-    0 0 80px rgba(212,175,55,0.08);
+  overflow:hidden;
 
-    transition:
-    transform .15s linear;
+  box-shadow:
+  0 20px 80px rgba(0,0,0,.7),
+  0 0 80px rgba(212,175,55,.08);
+
+  transform-style:preserve-3d;
+
+  transition:transform .1s linear;
 }
 
-/* glass reflection */
+/* reflection */
 
 .reflection{
-    position:absolute;
-    width:60%;
-    height:300%;
+  position:absolute;
 
-    background:
-    linear-gradient(
-    90deg,
-    transparent,
-    rgba(255,255,255,0.08),
-    transparent);
+  width:60%;
+  height:300%;
 
-    top:-100%;
-    left:-50%;
+  background:linear-gradient(
+  90deg,
+  transparent,
+  rgba(255,255,255,.08),
+  transparent);
 
-    transform:rotate(25deg);
+  top:-100%;
+  left:-50%;
 
-    animation:reflect 8s linear infinite;
+  transform:rotate(25deg);
+
+  animation:reflect 8s linear infinite;
 }
 
 @keyframes reflect{
-    from{
-        transform:
-        translateX(-250%)
-        rotate(25deg);
-    }
 
-    to{
-        transform:
-        translateX(450%)
-        rotate(25deg);
-    }
+  from{
+    transform:translateX(-250%) rotate(25deg);
+  }
+
+  to{
+    transform:translateX(450%) rotate(25deg);
+  }
+
 }
 
 /* crown */
 
 .crownWrap{
-    animation:rotate3D 10s linear infinite;
-    transform-style:preserve-3d;
+  animation:rotate3D 12s linear infinite;
+  transform-style:preserve-3d;
 }
 
 @keyframes rotate3D{
-    from{
-        transform:rotateY(0deg);
-    }
 
-    to{
-        transform:rotateY(360deg);
-    }
+  from{
+    transform:rotateY(0deg);
+  }
+
+  to{
+    transform:rotateY(360deg);
+  }
+
 }
 
 .crown{
-    font-size:5rem;
-    filter:
-    drop-shadow(
-    0 0 25px rgba(212,175,55,0.8));
+  font-size:5rem;
+
+  filter:
+  drop-shadow(0 0 25px rgba(212,175,55,.8));
 }
 
 .name{
-    margin-top:14px;
 
-    font-size:5rem;
+  margin-top:15px;
 
-    font-family:'Cormorant Garamond',serif;
+  font-size:5rem;
 
-    background:
-    linear-gradient(
-    135deg,
-    #bf953f,
-    #fcf6ba,
-    #b38728,
-    #fbf5b7,
-    #aa771c);
+  font-family:'Cormorant Garamond',serif;
 
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
+  background:linear-gradient(
+  135deg,
+  #bf953f,
+  #fcf6ba,
+  #b38728,
+  #fbf5b7,
+  #aa771c);
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
 }
 
 .sub{
-    margin-top:10px;
+  margin-top:10px;
 
-    letter-spacing:8px;
+  letter-spacing:8px;
 
-    font-size:.72rem;
+  font-size:.7rem;
 
-    text-transform:uppercase;
+  text-transform:uppercase;
 
-    color:rgba(212,175,55,0.75);
+  color:rgba(212,175,55,.7);
 }
 
 .msg{
-    margin-top:30px;
 
-    line-height:2;
+  margin-top:30px;
 
-    font-size:1rem;
+  line-height:2;
 
-    color:rgba(255,255,255,0.82);
+  color:rgba(255,255,255,.82);
+
+  font-size:1rem;
 }
 
 /* =========================
-BUBBLES
+   BUBBLES
 ========================= */
 
 #bubbleLayer{
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    z-index:2;
+  position:fixed;
+  inset:0;
+  z-index:5;
+  pointer-events:none;
 }
 
 .bubble{
-    position:absolute;
 
-    top:-200px;
+  position:absolute;
 
-    max-width:220px;
+  top:-200px;
 
-    background:
-    rgba(20,10,8,0.72);
+  max-width:220px;
 
-    border:
-    1px solid rgba(212,175,55,0.25);
+  padding:14px 16px;
 
-    backdrop-filter:blur(18px);
+  border-radius:18px;
 
-    border-radius:18px;
+  background:rgba(20,10,8,.75);
 
-    padding:14px 16px;
+  border:1px solid rgba(212,175,55,.25);
 
-    color:#f7e7a8;
+  backdrop-filter:blur(18px);
 
-    line-height:1.7;
+  color:#f7e7a8;
 
-    animation:fall linear forwards;
+  line-height:1.6;
 
-    box-shadow:
-    0 6px 30px rgba(0,0,0,0.5);
-}
+  animation:fall linear forwards;
 
-.bubble.right{
-    border-radius:
-    18px 18px 4px 18px;
+  box-shadow:
+  0 8px 30px rgba(0,0,0,.55);
+
 }
 
 .bubble::before{
-    content:'';
-    position:absolute;
-    left:-6px;
-    top:12px;
+  content:'';
 
-    border-top:6px solid transparent;
-    border-bottom:6px solid transparent;
-    border-right:8px solid rgba(212,175,55,0.25);
+  position:absolute;
+
+  left:-6px;
+  top:12px;
+
+  border-top:6px solid transparent;
+  border-bottom:6px solid transparent;
+  border-right:8px solid rgba(212,175,55,.25);
+}
+
+.bubble.right{
+  border-radius:18px 18px 4px 18px;
 }
 
 .bubble.right::before{
-    left:auto;
-    right:-6px;
+  left:auto;
+  right:-6px;
 
-    border-right:none;
-
-    border-left:
-    8px solid rgba(212,175,55,0.25);
+  border-right:none;
+  border-left:8px solid rgba(212,175,55,.25);
 }
 
 @keyframes fall{
 
-    0%{
-        transform:
-        translateY(0)
-        scale(.8);
+  0%{
+    opacity:0;
+    transform:translateY(0) scale(.8);
+  }
 
-        opacity:0;
-    }
+  10%{
+    opacity:1;
+  }
 
-    10%{
-        opacity:1;
-    }
-
-    100%{
-        transform:
-        translateY(120vh)
-        scale(1);
-
-        opacity:0;
-    }
+  100%{
+    opacity:0;
+    transform:translateY(120vh) scale(1);
+  }
 
 }
 
 /* =========================
-HEARTS
+   FLOATING HEARTS
 ========================= */
 
 .heart{
-    position:fixed;
-    bottom:-50px;
-    pointer-events:none;
+  position:fixed;
+  bottom:-50px;
+  z-index:10;
+  pointer-events:none;
 
-    animation:
-    heartFloat linear forwards;
+  animation:heartFloat linear forwards;
 }
 
 @keyframes heartFloat{
 
-    from{
-        transform:translateY(0);
-        opacity:0;
-    }
+  from{
+    transform:translateY(0);
+    opacity:0;
+  }
 
-    10%{
-        opacity:1;
-    }
+  10%{
+    opacity:1;
+  }
 
-    to{
-        transform:translateY(-120vh);
-        opacity:0;
-    }
+  to{
+    transform:translateY(-120vh);
+    opacity:0;
+  }
 
 }
 
 @media(max-width:700px){
 
-    .googleLogo{
-        font-size:4rem;
-    }
+  .googleLogo{
+    font-size:4rem;
+  }
 
-    .name{
-        font-size:4rem;
-    }
+  .name{
+    font-size:4rem;
+  }
 
-    .msg{
-        font-size:.94rem;
-    }
+  .msg{
+    font-size:.95rem;
+  }
 
 }
 
@@ -517,8 +493,8 @@ HEARTS
 
 <!-- MUSIC -->
 
-<audio id="bgMusic" loop>
-<source src="sheyda.mpeg" type="audio/mpeg">
+<audio id="bgMusic" loop playsinline>
+  <source src="sheyda.mpeg" type="audio/mpeg">
 </audio>
 
 <!-- PARTICLES -->
@@ -562,8 +538,8 @@ www.supermama.com
 
 <div class="resultDesc">
 
-The best mama in the universe.<br>
-Verified by infinite love and warmth ✨
+The best mama in the entire universe.<br>
+Verified by infinite hugs, kindness and love ✨
 
 </div>
 
@@ -597,9 +573,9 @@ SUPER MAMA
 
 <div class="msg">
 
-You are the safest place in my life.<br>
-The warmest heart.<br>
-And the most beautiful soul in the universe ✨
+You are my safest place.<br>
+My favorite soul.<br>
+And the most beautiful heart in existence ✨
 
 </div>
 
@@ -610,7 +586,7 @@ And the most beautiful soul in the universe ✨
 <script>
 
 /* =========================
-PARTICLES
+   PARTICLES
 ========================= */
 
 const canvas =
@@ -624,17 +600,14 @@ let w,h;
 let particles=[];
 
 let mouse={
-x:null,
-y:null
+  x:null,
+  y:null
 };
 
 function resize(){
 
-w=canvas.width=
-window.innerWidth;
-
-h=canvas.height=
-window.innerHeight;
+  w=canvas.width=window.innerWidth;
+  h=canvas.height=window.innerHeight;
 
 }
 
@@ -647,69 +620,69 @@ resize
 
 class Particle{
 
-constructor(){
+  constructor(){
 
-this.x=Math.random()*w;
-this.y=Math.random()*h;
+    this.x=Math.random()*w;
+    this.y=Math.random()*h;
 
-this.r=Math.random()*2+1;
+    this.r=Math.random()*2+1;
 
-this.dx=(Math.random()-.5)*0.4;
-this.dy=(Math.random()-.5)*0.4;
+    this.dx=(Math.random()-.5)*0.4;
+    this.dy=(Math.random()-.5)*0.4;
 
-}
+  }
 
-update(){
+  update(){
 
-this.x+=this.dx;
-this.y+=this.dy;
+    this.x+=this.dx;
+    this.y+=this.dy;
 
-if(this.x<0||this.x>w)
-this.dx*=-1;
+    if(this.x<0||this.x>w)
+    this.dx*=-1;
 
-if(this.y<0||this.y>h)
-this.dy*=-1;
+    if(this.y<0||this.y>h)
+    this.dy*=-1;
 
-const dist=Math.hypot(
-this.x-mouse.x,
-this.y-mouse.y
-);
+    const dist=Math.hypot(
+    this.x-mouse.x,
+    this.y-mouse.y
+    );
 
-if(dist<120){
+    if(dist<120){
 
-this.x+=(this.x-mouse.x)/30;
-this.y+=(this.y-mouse.y)/30;
+      this.x+=(this.x-mouse.x)/30;
+      this.y+=(this.y-mouse.y)/30;
 
-}
+    }
 
-}
+  }
 
-draw(){
+  draw(){
 
-ctx.beginPath();
+    ctx.beginPath();
 
-ctx.arc(
-this.x,
-this.y,
-this.r,
-0,
-Math.PI*2
-);
+    ctx.arc(
+    this.x,
+    this.y,
+    this.r,
+    0,
+    Math.PI*2
+    );
 
-ctx.fillStyle=
-'rgba(212,175,55,0.8)';
+    ctx.fillStyle=
+    'rgba(212,175,55,.8)';
 
-ctx.fill();
+    ctx.fill();
 
-}
+  }
 
 }
 
 for(let i=0;i<120;i++){
 
-particles.push(
-new Particle()
-);
+  particles.push(
+  new Particle()
+  );
 
 }
 
@@ -717,87 +690,87 @@ window.addEventListener(
 'mousemove',
 e=>{
 
-mouse.x=e.clientX;
-mouse.y=e.clientY;
+  mouse.x=e.clientX;
+  mouse.y=e.clientY;
 
 }
 );
 
 function connect(){
 
-for(let a=0;a<particles.length;a++){
+  for(let a=0;a<particles.length;a++){
 
-for(let b=a;b<particles.length;b++){
+    for(let b=a;b<particles.length;b++){
 
-let dx=
-particles[a].x-
-particles[b].x;
+      let dx=
+      particles[a].x-
+      particles[b].x;
 
-let dy=
-particles[a].y-
-particles[b].y;
+      let dy=
+      particles[a].y-
+      particles[b].y;
 
-let dist=
-Math.sqrt(dx*dx+dy*dy);
+      let dist=
+      Math.sqrt(dx*dx+dy*dy);
 
-if(dist<110){
+      if(dist<110){
 
-ctx.beginPath();
+        ctx.beginPath();
 
-ctx.strokeStyle=
-'rgba(212,175,55,'+
-(1-dist/110)*0.12+
-')';
+        ctx.strokeStyle=
+        'rgba(212,175,55,'+
+        (1-dist/110)*0.12+
+        ')';
 
-ctx.lineWidth=.6;
+        ctx.lineWidth=.6;
 
-ctx.moveTo(
-particles[a].x,
-particles[a].y
-);
+        ctx.moveTo(
+        particles[a].x,
+        particles[a].y
+        );
 
-ctx.lineTo(
-particles[b].x,
-particles[b].y
-);
+        ctx.lineTo(
+        particles[b].x,
+        particles[b].y
+        );
 
-ctx.stroke();
+        ctx.stroke();
 
-}
+      }
 
-}
+    }
 
-}
+  }
 
 }
 
 function animate(){
 
-ctx.clearRect(0,0,w,h);
+  ctx.clearRect(0,0,w,h);
 
-particles.forEach(p=>{
+  particles.forEach(p=>{
 
-p.update();
-p.draw();
+    p.update();
+    p.draw();
 
-});
+  });
 
-connect();
+  connect();
 
-requestAnimationFrame(
-animate
-);
+  requestAnimationFrame(
+  animate
+  );
 
 }
 
 animate();
 
 /* =========================
-GOOGLE SEARCH
+   SEARCH TYPING
 ========================= */
 
 const text=
-'who is the super mama in the world?';
+'who is the best mama in the world?';
 
 let i=0;
 
@@ -806,38 +779,35 @@ document.getElementById('typing');
 
 function type(){
 
-if(i<text.length){
+  if(i<text.length){
 
-typing.innerHTML+=text[i];
+    typing.innerHTML+=text[i];
 
-i++;
+    i++;
 
-setTimeout(
-type,
-70
-);
+    setTimeout(type,70);
 
-}
+  }
 
-else{
+  else{
 
-setTimeout(()=>{
+    setTimeout(()=>{
 
-document
-.getElementById('resultCard')
-.classList
-.add('show');
+      document
+      .getElementById('resultCard')
+      .classList
+      .add('show');
 
-},800);
+    },700);
 
-}
+  }
 
 }
 
 setTimeout(type,1000);
 
 /* =========================
-OPEN MAIN
+   OPEN MAIN + MUSIC
 ========================= */
 
 const music =
@@ -845,60 +815,65 @@ document.getElementById('bgMusic');
 
 document
 .getElementById('resultCard')
-.onclick=()=>{
+.addEventListener('click', async ()=>{
 
-music.play();
+  try{
 
-document
-.getElementById('searchStage')
-.style.opacity='0';
+    music.volume=1;
 
-setTimeout(()=>{
+    await music.play();
 
-document
-.getElementById('searchStage')
-.style.display='none';
+  }catch(err){
 
-document
-.getElementById('mainStage')
-.classList
-.add('active');
+    console.log(err);
 
-},1500);
+  }
 
-};
+  document
+  .getElementById('searchStage')
+  .style.opacity='0';
+
+  setTimeout(()=>{
+
+    document
+    .getElementById('searchStage')
+    .style.display='none';
+
+    document
+    .getElementById('mainStage')
+    .classList
+    .add('active');
+
+  },1500);
+
+});
 
 /* =========================
-BUBBLES
+   BUBBLES
 ========================= */
 
 const msgs=[
 
 'You are my safe place 💛',
-'Home has your voice ✨',
-'You deserve the universe 🌸',
-'The warmest soul 💖',
-'Forever grateful for you 👑',
-'Your hugs fix everything 🤍',
-'You are peace in human form 🌷',
-'My favorite person forever 💫',
-'Your smile heals hearts ✨',
-'You are stronger than every storm 🌙',
-'You make life beautiful 💖',
-'No love compares to yours 🌸',
+'Your hugs heal everything ✨',
+'The kindest soul ever 🌸',
+'You deserve the universe 👑',
+'My forever comfort 💖',
+'Your smile is home 🤍',
+'The warmest heart alive 💫',
+'Every day is brighter because of you 🌷',
+'You are elegance and strength ✨',
+'No love compares to yours 💖',
+'The world is lucky to have you 🌸',
 'You are pure gold 👑',
-'Everything beautiful reminds me of you 💛',
-'The word mama was made for you ✨',
-'You are my forever comfort 🤍',
-'The kindest soul alive 🌟',
-'Every day feels brighter with you 🌸',
-'Your heart deserves the world 💖',
-'Thank you for every sacrifice 👑',
-'You are elegance and strength together ✨',
-'The universe got lucky with you 💫',
-'You are love itself 💖',
-'Your warmth feels like home 🌷',
-'You are my first blessing 💛'
+'My favorite person forever 💛',
+'Thank you for everything ✨',
+'Your voice feels like peace 🤍',
+'You are my first blessing 🌷',
+'Your heart deserves the stars 💫',
+'Forever grateful for you 💖',
+'Everything beautiful reminds me of you ✨',
+'The definition of love is you 💛'
 
 ];
 
@@ -906,113 +881,113 @@ let last=-1;
 
 function spawnBubble(){
 
-let index;
+  let index;
 
-do{
+  do{
 
-index=
-Math.floor(
-Math.random()*msgs.length
-);
+    index=
+    Math.floor(
+    Math.random()*msgs.length
+    );
 
-}
+  }
 
-while(index===last);
+  while(index===last);
 
-last=index;
+  last=index;
 
-const bubble=
-document.createElement('div');
+  const bubble=
+  document.createElement('div');
 
-const right=
-Math.random()>.5;
+  const right=
+  Math.random()>.5;
 
-bubble.className=
-'bubble'+
-(right?' right':'');
+  bubble.className=
+  'bubble'+
+  (right?' right':'');
 
-bubble.innerHTML=
-msgs[index];
+  bubble.innerHTML=
+  msgs[index];
 
-bubble.style.left=
-(right?
-55+Math.random()*20:
-8+Math.random()*15)
-+'vw';
+  bubble.style.left=
+  (right?
+  55+Math.random()*18:
+  8+Math.random()*15)
+  +'vw';
 
-bubble.style.animationDuration=
-(12+Math.random()*5)+'s';
+  bubble.style.animationDuration=
+  (12+Math.random()*5)+'s';
 
-document
-.getElementById('bubbleLayer')
-.appendChild(bubble);
+  document
+  .getElementById('bubbleLayer')
+  .appendChild(bubble);
 
-setTimeout(()=>{
+  setTimeout(()=>{
 
-bubble.remove();
+    bubble.remove();
 
-},17000);
+  },17000);
 
 }
 
 setInterval(
 spawnBubble,
-2400
+2600
 );
 
 /* =========================
-HEARTS
+   HEARTS
 ========================= */
 
 function spawnHeart(){
 
-const heart=
-document.createElement('div');
+  const heart=
+  document.createElement('div');
 
-heart.className='heart';
+  heart.className='heart';
 
-const icons=[
-'💖',
-'✨',
-'🌸',
-'💛'
-];
+  const icons=[
+  '💖',
+  '✨',
+  '🌸',
+  '💛'
+  ];
 
-heart.innerHTML=
-icons[
-Math.floor(
-Math.random()*icons.length
-)
-];
+  heart.innerHTML=
+  icons[
+  Math.floor(
+  Math.random()*icons.length
+  )
+  ];
 
-heart.style.left=
-Math.random()*100+'vw';
+  heart.style.left=
+  Math.random()*100+'vw';
 
-heart.style.fontSize=
-(18+Math.random()*20)+'px';
+  heart.style.fontSize=
+  (18+Math.random()*20)+'px';
 
-heart.style.animationDuration=
-(8+Math.random()*5)+'s';
+  heart.style.animationDuration=
+  (8+Math.random()*5)+'s';
 
-document.body.appendChild(
-heart
-);
+  document.body.appendChild(
+  heart
+  );
 
-setTimeout(()=>{
+  setTimeout(()=>{
 
-heart.remove();
+    heart.remove();
 
-},14000);
+  },14000);
 
 }
 
 setInterval(
 spawnHeart,
-1800
+2200
 );
 
 /* =========================
-3D CARD
+   3D CARD
 ========================= */
 
 const card=
@@ -1022,17 +997,15 @@ window.addEventListener(
 'mousemove',
 e=>{
 
-let x=
-(window.innerWidth/2-e.clientX)/40;
+  let x=
+  (window.innerWidth/2-e.clientX)/40;
 
-let y=
-(window.innerHeight/2-e.clientY)/40;
+  let y=
+  (window.innerHeight/2-e.clientY)/40;
 
-card.style.transform=
-`
-rotateY(${x}deg)
-rotateX(${-y}deg)
-`;
+  card.style.transform=
+  `rotateY(${x}deg)
+   rotateX(${-y}deg)`;
 
 }
 );
